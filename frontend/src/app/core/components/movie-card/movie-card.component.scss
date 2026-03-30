@@ -1,0 +1,12 @@
+.movies-grid {
+  display: grid;
+  /* Cria colunas responsivas: no mínimo 200px, no máximo 1 fração do espaço */
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.empty-state {
+  text-align: center; color: #94a3b8; margin-top: 80px;
+}
+.empty-state .icon { font-size: 4rem; opacity: 0.5; }

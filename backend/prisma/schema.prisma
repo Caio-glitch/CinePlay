@@ -1,0 +1,70 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  COMUM
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role     @default(COMUM)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  favorites FavoriteMovie[]
+  watched   WatchedMovie[]
+
+  @@map("users")
+}
+
+model Movie {
+  imdbId    String  @id
+  title     String
+  year      String
+  poster    String?
+  plot      String?
+  director  String?
+  genre     String?
+  imdbRating String?
+
+  favorites FavoriteMovie[]
+  watched   WatchedMovie[]
+
+  @@map("movies")
+}
+
+model FavoriteMovie {
+  id        String   @id @default(uuid())
+  userId    String
+  movieId   String
+  createdAt DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  movie Movie @relation(fields: [movieId], references: [imdbId], onDelete: Cascade)
+
+  @@unique([userId, movieId])
+  @@map("favorite_movies")
+}
+
+model WatchedMovie {
+  id        String   @id @default(uuid())
+  userId    String
+  movieId   String
+  createdAt DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  movie Movie @relation(fields: [movieId], references: [imdbId], onDelete: Cascade)
+
+  @@unique([userId, movieId])
+  @@map("watched_movies")
+}

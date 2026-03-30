@@ -1,0 +1,63 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: microkids_db_dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-microkids}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-microkids123}
+      POSTGRES_DB: ${POSTGRES_DB:-microkids_dev}
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-microkids}']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    container_name: microkids_backend_dev
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgresql://${POSTGRES_USER:-microkids}:${POSTGRES_PASSWORD:-microkids123}@postgres:5432/${POSTGRES_DB:-microkids_dev}
+      JWT_SECRET: ${JWT_SECRET:-supersecretdev}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
+      OMDB_API_KEY: ${OMDB_API_KEY}
+      PORT: 3000
+    ports:
+      - '3000:3000'
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: npm run start:dev
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: microkids_frontend_dev
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+    ports:
+      - '4200:4200'
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+    command: npm run start -- --host 0.0.0.0 --poll 2000
+
+volumes:
+  postgres_dev_data:

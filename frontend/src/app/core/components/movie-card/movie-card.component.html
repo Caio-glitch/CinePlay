@@ -1,0 +1,22 @@
+<div class="search-page-container">
+  <h1>Buscar Filmes</h1>
+  
+  <div class="search-bar">
+    <input type="text" placeholder="Digite o título do filme..." />
+    <button>Buscar</button>
+  </div>
+
+  <div class="movies-grid" *ngIf="movies.length > 0">
+    <app-movie-card 
+      *ngFor="let movie of movies" 
+      [movie]="movie"
+      [isFavorited]="checkIfFavorited(movie.imdbID)"
+      (onToggleFavorite)="handleFavorite(movie)"
+    />
+  </div>
+
+  <div class="empty-state" *ngIf="movies.length === 0">
+    <span class="icon">🔍</span>
+    <p>Use a barra de busca para encontrar seu próximo filme favorito!</p>
+  </div>
+</div>
