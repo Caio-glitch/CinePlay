@@ -32,7 +32,7 @@ export class MoviesService {
   search(title: string): Observable<Movie[]> {
     const params = new HttpParams().set('title', title);
     return this.http.get<OMDbResponse>(`${API}/movies/search`, { params }).pipe(
-      map(res => res.Search || [])
+      map((res: any) => res.results || [])
     );
   }
 

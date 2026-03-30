@@ -35,6 +35,8 @@ import { AuthService } from './core/services/auth.service';
   styles: [`
     :host { --primary: #3498db; --danger: #e74c3c; --bg-nav: #0f172a; --text-muted: #94a3b8; }
 
+    * { box-sizing: border-box; }
+
     .navbar { 
       background: var(--bg-nav); 
       color: #fff; 
@@ -42,7 +44,8 @@ import { AuthService } from './core/services/auth.service';
       position: sticky;
       top: 0;
       z-index: 1000;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      overflow: hidden;
     }
 
     .nav-container {
@@ -51,75 +54,99 @@ import { AuthService } from './core/services/auth.service';
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 24px;
-      height: 70px;
+      padding: 0 16px;
+      height: 60px;
+      gap: 12px;
     }
 
     .brand { 
-      font-size: 1.5rem; 
+      font-size: 1.2rem; 
       font-weight: 800; 
       letter-spacing: -0.5px;
       cursor: pointer;
-      background: linear-gradient(45deg, #fff, #94a3b8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: #fff;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .nav-links { display: flex; gap: 24px; margin-left: 40px; flex: 1; }
+    .nav-links { 
+      display: flex; 
+      gap: 12px; 
+      flex: 1;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar { display: none; }
     
     .nav-links a { 
       color: var(--text-muted); 
       text-decoration: none; 
-      font-size: 0.95rem; 
+      font-size: 0.9rem; 
       font-weight: 500;
-      transition: all 0.2s ease;
-      position: relative;
+      transition: color 0.2s;
+      white-space: nowrap;
     }
 
     .nav-links a:hover, .nav-links a.active { color: #fff; }
 
-    /* Indicador de página ativa */
-    .nav-links a.active::after {
-      content: '';
-      position: absolute;
-      bottom: -24px;
-      left: 0;
-      width: 100%;
-      height: 3px;
-      background: var(--primary);
-      border-radius: 3px 3px 0 0;
-    }
-
     .admin-badge {
       background: rgba(52, 152, 219, 0.1);
-      padding: 4px 12px;
+      padding: 4px 10px;
       border-radius: 20px;
       border: 1px solid var(--primary);
     }
 
-    .user-control { display: flex; align-items: center; gap: 20px; }
-    .user-name { font-size: 0.85rem; color: var(--text-muted); }
+    .user-control { 
+      display: flex; 
+      align-items: center; 
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .user-name { 
+      font-size: 0.8rem; 
+      color: var(--text-muted);
+      white-space: nowrap;
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .user-name { display: block; }
+      .nav-links { gap: 20px; }
+    }
+
+    @media (min-width: 768px) {
+      .nav-container { padding: 0 24px; height: 70px; }
+      .brand { font-size: 1.5rem; }
+    }
 
     .logout-btn { 
       background: transparent; 
       color: #fff; 
       border: 1px solid #334155;
-      padding: 8px 18px; 
+      padding: 6px 12px; 
       border-radius: 8px; 
       cursor: pointer; 
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       transition: all 0.2s;
+      white-space: nowrap;
     }
 
     .logout-btn:hover { background: var(--danger); border-color: var(--danger); }
 
     .content { 
-      padding: 40px 24px; 
+      padding: 24px 16px; 
       max-width: 1200px; 
       margin: 0 auto; 
-      min-height: calc(100vh - 70px);
+      min-height: calc(100vh - 60px);
+      width: 100%;
     }
-  `],
+
+    @media (min-width: 768px) {
+      .content { padding: 40px 24px; }
+    }
+  `]
 })
 export class AppComponent {
   auth = inject(AuthService);

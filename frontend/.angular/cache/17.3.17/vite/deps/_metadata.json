@@ -1,73 +1,73 @@
 {
-  "hash": "2c47c55f",
+  "hash": "5869c7d7",
   "configHash": "019f612d",
-  "lockfileHash": "59b2876e",
-  "browserHash": "bb4e43eb",
+  "lockfileHash": "de8b358b",
+  "browserHash": "2bbccd79",
   "optimized": {
     "@angular/common": {
       "src": "../../../../../node_modules/@angular/common/fesm2022/common.mjs",
       "file": "@angular_common.js",
-      "fileHash": "eb362fdf",
+      "fileHash": "8e61d1b7",
       "needsInterop": false
     },
     "@angular/common/http": {
       "src": "../../../../../node_modules/@angular/common/fesm2022/http.mjs",
       "file": "@angular_common_http.js",
-      "fileHash": "e53489ae",
+      "fileHash": "200406ac",
       "needsInterop": false
     },
     "@angular/core": {
       "src": "../../../../../node_modules/@angular/core/fesm2022/core.mjs",
       "file": "@angular_core.js",
-      "fileHash": "8e659a4d",
+      "fileHash": "d8c8c51c",
       "needsInterop": false
     },
     "@angular/forms": {
       "src": "../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
       "file": "@angular_forms.js",
-      "fileHash": "df630b9f",
+      "fileHash": "308097d1",
       "needsInterop": false
     },
     "@angular/platform-browser": {
       "src": "../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
       "file": "@angular_platform-browser.js",
-      "fileHash": "defbb43c",
+      "fileHash": "6ca4fc5d",
       "needsInterop": false
     },
     "@angular/platform-browser/animations": {
       "src": "../../../../../node_modules/@angular/platform-browser/fesm2022/animations.mjs",
       "file": "@angular_platform-browser_animations.js",
-      "fileHash": "0046e3c5",
+      "fileHash": "a054e5dd",
       "needsInterop": false
     },
     "@angular/router": {
       "src": "../../../../../node_modules/@angular/router/fesm2022/router.mjs",
       "file": "@angular_router.js",
-      "fileHash": "df1c9372",
+      "fileHash": "29c68753",
       "needsInterop": false
     },
     "devextreme-angular": {
       "src": "../../../../../node_modules/devextreme-angular/fesm2015/devextreme-angular.js",
       "file": "devextreme-angular.js",
-      "fileHash": "8507458b",
+      "fileHash": "8596cbaf",
       "needsInterop": false
     },
     "devextreme-angular/core": {
       "src": "../../../../../node_modules/devextreme-angular/fesm2015/devextreme-angular-core.js",
       "file": "devextreme-angular_core.js",
-      "fileHash": "5aefdf84",
+      "fileHash": "fd2e0e38",
       "needsInterop": false
     },
     "devextreme-angular/ui/nested": {
       "src": "../../../../../node_modules/devextreme-angular/fesm2015/devextreme-angular-ui-nested.js",
       "file": "devextreme-angular_ui_nested.js",
-      "fileHash": "79b32c0a",
+      "fileHash": "c282c035",
       "needsInterop": false
     },
     "rxjs/operators": {
       "src": "../../../../../node_modules/rxjs/dist/esm5/operators/index.js",
       "file": "rxjs_operators.js",
-      "fileHash": "20ff934a",
+      "fileHash": "0f120e94",
       "needsInterop": false
     }
   },
