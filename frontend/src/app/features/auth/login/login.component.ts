@@ -66,6 +66,9 @@ export class LoginComponent {
     if (!this.email || !this.password) {
       this.error = 'Preencha todos os campos';
       return;
+    }else if(!this.password  && !this.email && !this.email){
+      this.error = 'Dados de ADMIN: email: admin@cineplay.com, senha: 123456';
+      return;
     }
     this.loading = true;
     this.error = '';

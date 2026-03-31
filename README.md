@@ -1,4 +1,4 @@
-# 🎬 Microkids – Plataforma de Gestão de Filmes
+# 🎬 CinePlay – Plataforma de Gestão de Filmes
 
 Aplicação fullstack para gerenciamento de filmes favoritos e assistidos, consumindo a [OMDb API](https://www.omdbapi.com/).
 

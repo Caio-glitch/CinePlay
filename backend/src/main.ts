@@ -5,6 +5,7 @@ import { AppModule } from './app.module';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
+  // Prefixo para todas as rotas (ex: cine-play.vercel.app/api/movies)
   app.setGlobalPrefix('api');
 
   app.useGlobalPipes(
@@ -15,17 +16,20 @@ async function bootstrap() {
     }),
   );
 
+  // Configuração de CORS otimizada para Deploy
   app.enableCors({
-    origin: process.env.NODE_ENV === 'production'
-      ? false
-      : ['http://localhost:4200'],
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
+    origin: [
+      'http://localhost:4200'
+    ],
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     credentials: true,
   });
 
+  // A Vercel injeta a porta automaticamente via variável de ambiente
   const port = process.env.PORT ?? 3000;
+  
   await app.listen(port);
-  console.log(`Microkids API rodando em: http://localhost:${port}/api`);
+  console.log(`🚀 CinePlay API rodando na porta: ${port}`);
 }
 
 bootstrap();
